@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>STUDIO — Premium Tattoo Artistry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -18,19 +21,35 @@
             --chip-text: #0a0a0a;
             --secondary: #1a1a1a;
             --border: #2a2a2a;
+            --accent: #f5f5f5;
+            --muted: #b0b0b0;
+            --subtle: #808080;
+            --font-display: 'Bebas Neue', 'Impact', sans-serif;
+            --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --gold: #c9a961;
+            --gold-dim: rgba(201, 169, 97, 0.35);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         html {
             scroll-behavior: smooth;
         }
 
+        /* Leave room for the sticky nav when jumping to an anchor */
+        section[id] {
+            scroll-margin-top: 7rem;
+        }
+
         body {
             background-color: var(--bg);
             color: var(--text);
-            font-family: 'Courier New', monospace;
+            font-family: var(--font-body);
+            font-weight: 400;
             line-height: 1.6;
             overflow-x: hidden;
             position: relative;
+            -webkit-font-smoothing: antialiased;
         }
 
         /* Grain texture overlay */
@@ -56,17 +75,22 @@
         }
 
         /* Navigation */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(10, 10, 10, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 4rem;
+        }
+
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 2rem 0;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 4rem;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background-color: var(--bg);
+            padding: 1.6rem 0;
         }
 
         .burger {
@@ -100,13 +124,16 @@
         }
 
         .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            letter-spacing: 0.2em;
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             background: var(--chip-bg);
             color: var(--chip-text);
-            padding: 0.1em 0.4em;
+            padding: 0.1em 0.4em 0.05em;
+            margin-right: -0.12em; /* cancel trailing letter-spacing so the chip hugs the text */
         }
 
         nav ul {
@@ -140,16 +167,18 @@
         nav a {
             color: var(--text);
             text-decoration: none;
-            font-size: 0.9rem;
-            letter-spacing: 0.15em;
+            font-size: 0.8rem;
+            letter-spacing: 0.22em;
             text-transform: uppercase;
             transition: color 0.3s ease;
-            border-bottom: 2px solid transparent;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 2px;
+            margin-right: -0.22em; /* cancel trailing letter-spacing so the last link isn't cut off */
         }
 
         nav a:hover {
-            color: var(--text);
-            border-bottom: 2px solid var(--text);
+            color: var(--gold);
+            border-bottom: 1px solid var(--gold-dim);
         }
 
         /* Hero Section */
@@ -164,49 +193,90 @@
         }
 
         .hero-text h1 {
-            font-size: 4.5rem;
-            line-height: 1.1;
+            font-family: var(--font-display);
+            font-size: 6.5rem;
+            font-weight: 400;
+            line-height: 0.95;
             margin-bottom: 1.5rem;
             text-transform: uppercase;
-            letter-spacing: -0.02em;
-            font-weight: 900;
-            animation: slideInLeft 0.8s ease-out;
+            letter-spacing: 0.01em;
+            animation: slideInLeft 0.8s var(--ease-out);
         }
 
         .hero-text h1 .accent {
-            background: var(--chip-bg);
-            color: var(--chip-text);
-            padding: 0 0.2em;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: 0.01em;
+            color: var(--gold);
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            animation: slideInLeft 0.8s var(--ease-out);
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 3rem;
+            height: 1px;
+            background: var(--gold-dim);
         }
 
         .hero-text p {
             font-size: 1.1rem;
+            font-weight: 300;
             margin-bottom: 2rem;
-            color: #b0b0b0;
+            color: var(--muted);
             max-width: 500px;
-            animation: slideInLeft 0.8s ease-out 0.2s backwards;
+            animation: slideInLeft 0.8s var(--ease-out) 0.2s backwards;
         }
 
         .cta-button {
             display: inline-block;
-            padding: 1rem 2.5rem;
-            background-color: var(--text);
-            color: var(--bg);
+            padding: 1.1rem 2.8rem;
+            background-color: transparent;
+            color: var(--text);
             text-decoration: none;
             text-transform: uppercase;
-            font-weight: bold;
-            letter-spacing: 0.1em;
-            font-size: 0.9rem;
-            border: 2px solid var(--text);
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            font-size: 0.8rem;
+            border: 1px solid var(--gold);
             cursor: pointer;
-            transition: all 0.3s ease;
-            animation: slideInLeft 0.8s ease-out 0.4s backwards;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s var(--ease-out), transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+            animation: slideInLeft 0.8s var(--ease-out) 0.4s backwards;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s var(--ease-out);
+            z-index: -1;
         }
 
         .cta-button:hover {
-            background-color: var(--bg);
-            color: var(--text);
-            transform: scale(1.05);
+            color: var(--bg);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.15);
+        }
+
+        .cta-button:hover::before {
+            transform: scaleX(1);
         }
 
         .hero-visual {
@@ -245,11 +315,13 @@
         }
 
         .section-title {
-            font-size: 3rem;
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            font-weight: 400;
+            line-height: 1;
             text-transform: uppercase;
             margin-bottom: 3rem;
-            letter-spacing: -0.02em;
-            font-weight: 900;
+            letter-spacing: 0.01em;
         }
 
         .portfolio-grid {
@@ -302,20 +374,25 @@
         }
 
         .portfolio-title {
-            font-size: 1.3rem;
-            font-weight: bold;
+            font-family: var(--font-display);
+            font-size: 1.9rem;
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: 0.02em;
             text-transform: uppercase;
             margin-bottom: 0.5rem;
             background: var(--chip-bg);
             color: var(--chip-text);
-            padding: 0.1em 0.4em;
+            padding: 0.05em 0.4em;
             display: inline-block;
         }
 
         .portfolio-artist {
-            font-size: 0.9rem;
-            color: #808080;
-            letter-spacing: 0.05em;
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--subtle);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
         /* Booking Section */
@@ -331,15 +408,19 @@
         }
 
         .booking-text h2 {
-            font-size: 2.5rem;
+            font-family: var(--font-display);
+            font-size: 3.8rem;
+            font-weight: 400;
+            line-height: 1;
             text-transform: uppercase;
             margin-bottom: 1.5rem;
-            letter-spacing: -0.02em;
+            letter-spacing: 0.01em;
         }
 
         .booking-text p {
             font-size: 1rem;
-            color: #b0b0b0;
+            font-weight: 300;
+            color: var(--muted);
             margin-bottom: 2rem;
             line-height: 1.8;
         }
@@ -369,8 +450,9 @@
             background-color: var(--bg);
             border: 1px solid var(--border);
             color: var(--text);
-            font-family: 'Courier New', monospace;
-            transition: all 0.3s ease;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all 0.3s var(--ease-out);
         }
 
         .form-group input:focus,
@@ -389,8 +471,9 @@
             font-weight: bold;
             letter-spacing: 0.1em;
             cursor: pointer;
-            font-family: 'Courier New', monospace;
-            transition: all 0.3s ease;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            transition: all 0.3s var(--ease-out);
             align-self: flex-start;
         }
 
@@ -410,29 +493,34 @@
         }
 
         .contact-item h3 {
-            font-size: 1.2rem;
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            font-weight: 400;
+            line-height: 1.1;
             text-transform: uppercase;
             margin-bottom: 1rem;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.06em;
             background: var(--chip-bg);
             color: var(--chip-text);
-            padding: 0.1em 0.5em;
+            padding: 0.05em 0.5em;
             display: inline-block;
         }
 
         .contact-item p {
-            color: #b0b0b0;
+            color: var(--muted);
             font-size: 0.95rem;
+            font-weight: 300;
         }
 
         .contact-item a {
             color: var(--text);
             text-decoration: none;
-            transition: color 0.3s ease;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
         }
 
         .contact-item a:hover {
-            color: var(--accent);
+            border-bottom-color: var(--accent);
         }
 
         /* Footer */
@@ -443,6 +531,48 @@
             text-align: center;
             color: #666;
             font-size: 0.9rem;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .form-success {
+            display: none;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            border: 1px solid var(--text);
+            padding: 1rem 1.25rem;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
         }
 
         /* Animations */
@@ -480,11 +610,15 @@
             }
 
             .hero-text h1 {
-                font-size: 2.5rem;
+                font-size: 4.5rem;
             }
 
             .section-title {
-                font-size: 2rem;
+                font-size: 3.2rem;
+            }
+
+            .booking-text h2 {
+                font-size: 2.8rem;
             }
 
             nav ul {
@@ -502,22 +636,25 @@
     </style>
 </head>
 <body>
+    <header class="site-header">
+        <div class="container">
+            <!-- Navigation -->
+            <nav>
+                <div class="logo">STUDIO</div>
+                <button class="burger" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#booking">Book</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
     <div class="container">
-        <!-- Navigation -->
-        <nav>
-            <div class="logo">STUDIO</div>
-            <button class="burger" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul>
-                <li><a href="#work">Work</a></li>
-                <li><a href="#booking">Book</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-
         <!-- Hero Section -->
         <section class="hero">
             <div class="hero-text">
@@ -531,7 +668,7 @@
         </section>
 
         <!-- Portfolio Section -->
-        <section class="portfolio" id="work">
+        <section class="portfolio reveal" id="work">
             <h2 class="section-title">Recent Work</h2>
             <div class="portfolio-grid">
                 <div class="portfolio-item">
@@ -574,7 +711,7 @@
         </section>
 
         <!-- Booking Section -->
-        <section class="booking" id="booking">
+        <section class="booking reveal" id="booking">
             <div class="booking-text">
                 <h2>Ready to Commit?</h2>
                 <p>Drop us a line about your idea. We'll review it, discuss timeline and pricing, then schedule your session. No generic stuff here—just real conversations about real ink.</p>
@@ -593,11 +730,12 @@
                     <textarea id="idea" name="idea" rows="4" placeholder="Tell us about your tattoo vision..." required></textarea>
                 </div>
                 <button type="submit" class="submit-btn">Send It</button>
+                <p class="form-success" role="status">Thanks! We've got your idea and will be in touch within 48 hours.</p>
             </form>
         </section>
 
         <!-- Contact Section -->
-        <section class="contact" id="contact">
+        <section class="contact reveal" id="contact">
             <div class="contact-item">
                 <h3>Phone</h3>
                 <p><a href="tel:+1234567890">+1 (234) 567-8900</a></p>
@@ -641,6 +779,30 @@
                 burger.classList.remove('open');
                 navMenu.classList.remove('open');
             });
+        });
+
+        // Scroll reveal
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            revealEls.forEach(el => observer.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('is-visible'));
+        }
+
+        // Booking form: no backend yet, so show a confirmation locally
+        const form = document.querySelector('.booking-form');
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            form.querySelector('.form-success').classList.add('show');
+            form.reset();
         });
     </script>
 </body>
